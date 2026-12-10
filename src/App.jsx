@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import About from './components/About'
+import Projects from './components/Projects'
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
 
   const borderClass = darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
 
@@ -20,7 +22,6 @@ export default function App() {
 
       {/* Hero Section */}
       <section>
-        {/* Bagian 1: Dua Foto Berdampingan */}
         <div
           className={`grid grid-cols-1 md:grid-cols-12 border-b ${borderClass}`}
         >
@@ -43,7 +44,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bagian 2: Grid Tipografi Raksasa & 3 Peran */}
         <div
           className={`grid grid-cols-1 md:grid-cols-12 border-b ${borderClass}`}
         >
@@ -83,6 +83,48 @@ export default function App() {
 
       {/* About Section */}
       <About darkMode={darkMode} />
+
+      {/* Selected Projects Section */}
+      <Projects
+        darkMode={darkMode}
+        onSelectProject={(project) => setSelectedProject(project)}
+      />
+
+      {/* Preview Pop-up Sementara saat klik LEARN MORE > */}
+      {selectedProject && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div
+            className={`max-w-lg w-full p-6 border ${borderClass} ${
+              darkMode
+                ? 'bg-[#240606] text-[#B9C5B1]'
+                : 'bg-[#B9C5B1] text-[#590D0D]'
+            }`}
+          >
+            <h3 className="text-2xl font-extrabold mb-2">
+              {selectedProject.title}
+            </h3>
+            <p className="font-mono text-sm mb-4">
+              {selectedProject.description}
+            </p>
+            <div className="space-y-2 mb-6">
+              {selectedProject.details.map((item, i) => (
+                <div
+                  key={i}
+                  className={`p-3 border ${borderClass} font-mono text-xs`}
+                >
+                  <strong>{item.label}:</strong> {item.info}
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={() => setSelectedProject(null)}
+              className="px-4 py-2 bg-[#590D0D] text-[#E4E8DF] font-mono text-xs uppercase tracking-widest cursor-pointer"
+            >
+              CLOSE
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
