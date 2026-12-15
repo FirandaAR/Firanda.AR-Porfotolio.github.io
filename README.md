@@ -35,6 +35,15 @@ Jika ingin menjalankan proyek ini di komputer lokal:
    npm run dev
    ```
 
+## Konfigurasi Form Kontak
+Form kontak menggunakan Web3Forms. Buat access key di [Web3Forms](https://web3forms.com/), lalu salin `.env.example` menjadi `.env.local` dan isi key:
+
+```env
+VITE_WEB3FORMS_ACCESS_KEY=your_access_key
+```
+
+Access key Web3Forms digunakan dari browser, jadi pastikan key tersebut dibatasi sesuai fitur yang disediakan Web3Forms.
+
 ## 📬 Kontak
 * **Email:** abdurrozzaq47@gmail.com
 * **LinkedIn:** [https://linkedin.com]

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { projectsData } from '../data/projects'
+import RollingText from './RollingText'
 
 export default function Projects({ darkMode, onSelectProject }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -87,9 +88,9 @@ export default function Projects({ darkMode, onSelectProject }) {
             <div className="flex justify-end">
               <button
                 onClick={() => onSelectProject(currentProject)}
-                className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest hover:translate-x-1 transition-transform cursor-pointer"
+                className="roll-button roll-button--filled inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest cursor-pointer"
               >
-                <span>LEARN MORE</span>
+                <RollingText>LEARN MORE</RollingText>
                 <span>&gt;</span>
               </button>
             </div>
@@ -109,24 +110,24 @@ export default function Projects({ darkMode, onSelectProject }) {
             <button
               onClick={handlePrev}
               aria-label="Previous Project"
-              className={`py-5 flex items-center justify-center text-xl font-mono border-r ${borderClass} transition-colors cursor-pointer ${
+              className={`roll-button py-5 flex items-center justify-center text-xl font-mono border-r ${borderClass} transition-colors cursor-pointer ${
                 darkMode
                   ? 'hover:bg-[#B9C5B1] hover:text-[#240606]'
                   : 'hover:bg-[#590D0D] hover:text-[#E4E8DF]'
               }`}
             >
-              ←
+              <RollingText>←</RollingText>
             </button>
             <button
               onClick={handleNext}
               aria-label="Next Project"
-              className={`py-5 flex items-center justify-center text-xl font-mono transition-colors cursor-pointer ${
+              className={`roll-button py-5 flex items-center justify-center text-xl font-mono transition-colors cursor-pointer ${
                 darkMode
                   ? 'hover:bg-[#B9C5B1] hover:text-[#240606]'
                   : 'hover:bg-[#590D0D] hover:text-[#E4E8DF]'
               }`}
             >
-              →
+              <RollingText direction="down">→</RollingText>
             </button>
           </div>
         </div>
@@ -134,7 +135,7 @@ export default function Projects({ darkMode, onSelectProject }) {
         {/* Kolom Kanan (4 Kolom): Foto Potret Samping */}
         <div className="lg:col-span-4 relative min-h-96 overflow-hidden flex items-end justify-center">
           <img
-            src="https://unsplash.com"
+            src="/images/firanda.jpeg"
             alt="Firanda Portrait"
             className="w-full h-full object-cover grayscale contrast-125"
           />

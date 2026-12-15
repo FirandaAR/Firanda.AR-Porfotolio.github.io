@@ -1,169 +1,222 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import RollingText from './RollingText'
 
-export default function Navbar({ darkMode, setDarkMode }) {
+const cities = [
+  { name: 'JAKARTA', timeZone: 'Asia/Jakarta', zone: 'WIB' },
+  { name: 'MAKKAH', timeZone: 'Asia/Riyadh', zone: 'AST' },
+  { name: 'TOKYO', timeZone: 'Asia/Tokyo', zone: 'JST' },
+  { name: 'LONDON', timeZone: 'Europe/London', zone: 'GMT' },
+]
+
+const navigationItems = [
+  { number: '01', label: 'about', href: '/about.html' },
+  { number: '02', label: 'projects', href: '/projects.html' },
+  { number: '03', label: 'contact', href: '/contact.html' },
+]
+
+const socialLinks = [
+  { label: 'Instagram', href: 'https://www.instagram.com/firnotbad_/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@MPLIndonesia' },
+  { label: 'GitHub', href: 'https://github.com/FirandaAR' },
+]
+
+function TickerItems({ darkMode, times }) {
+  return (
+    <div className="flex shrink-0 items-center gap-5 px-3 font-mono text-[10px] uppercase tracking-wider sm:text-xs">
+      {cities.map((city, index) => (
+        <span key={city.name} className="flex items-center gap-5">
+          {index > 0 && <span aria-hidden="true">/</span>}
+          <span
+            className={`whitespace-nowrap ${
+              index === 0
+                ? `px-2.5 py-1 font-semibold ${
+                    darkMode
+                      ? 'bg-[#B9C5B1] text-[#2B0707]'
+                      : 'bg-[#590D0D] text-[#E4E8DF]'
+                  }`
+                : ''
+            }`}
+          >
+            {city.name} {times[city.name] || '--:--:--'} {city.zone}
+          </span>
+        </span>
+      ))}
+      <span aria-hidden="true">/</span>
+    </div>
+  )
+}
+
+export default function Navbar({ darkMode, onToggleTheme, page = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [times, setTimes] = useState({
-    jakarta: '',
-    makkah: '',
-    madinah: '',
-    tokyo: '',
-    london: '',
-  })
+  const [times, setTimes] = useState({})
 
   useEffect(() => {
-    const updateClock = () => {
+    const updateTime = () => {
       const now = new Date()
-      const formatTime = (timeZone) =>
-        new Intl.DateTimeFormat('en-GB', {
-          timeZone,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        }).format(now)
-
-      setTimes({
-        jakarta: formatTime('Asia/Jakarta'),
-        makkah: formatTime('Asia/Riyadh'),
-        madinah: formatTime('Asia/Riyadh'),
-        tokyo: formatTime('Asia/Tokyo'),
-        london: formatTime('Europe/London'),
-      })
+      const nextTimes = Object.fromEntries(
+        cities.map(({ name, timeZone }) => [
+          name,
+          new Intl.DateTimeFormat('en-GB', {
+            timeZone,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23',
+          }).format(now),
+        ])
+      )
+      setTimes(nextTimes)
     }
 
-    updateClock()
-    const interval = setInterval(updateClock, 1000)
+    updateTime()
+    const interval = setInterval(updateTime, 1000)
     return () => clearInterval(interval)
   }, [])
 
-  // Komponen isi ticker dengan highlight kotak marun khusus Jakarta
-  const TickerItems = () => (
-    <div className="flex items-center gap-6 px-3 font-mono text-xs tracking-wider uppercase">
-      <span
-        className={`px-2.5 py-1 font-semibold ${
-          darkMode
-            ? 'bg-[#B9C5B1] text-[#2B0707]'
-            : 'bg-[#590D0D] text-[#E4E8DF]'
-        }`}
-      >
-        JAKARTA {times.jakarta} WIB
-      </span>
-      <span>/</span>
-      <span>MAKKAH {times.makkah} AST</span>
-      <span>/</span>
-      <span>MADINAH {times.madinah} AST</span>
-      <span>/</span>
-      <span>TOKYO {times.tokyo} JST</span>
-      <span>/</span>
-      <span>LONDON {times.london} GMT</span>
-      <span>/</span>
-    </div>
-  )
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [menuOpen])
+
+  const headerClass = darkMode
+    ? 'bg-[#240606] border-[#4A1515] text-[#B9C5B1]'
+    : 'bg-[#B9C5B1] border-[#8E9B87] text-[#590D0D]'
+  const menuClass = darkMode
+    ? 'bg-[#590D0D] text-[#B9C5B1]'
+    : 'bg-[#B9C5B1] text-[#590D0D]'
+  const inverseHoverClass = darkMode
+    ? 'hover:bg-[#B9C5B1] hover:text-[#240606] focus-visible:bg-[#B9C5B1] focus-visible:text-[#240606]'
+    : 'hover:bg-[#590D0D] hover:text-[#B9C5B1] focus-visible:bg-[#590D0D] focus-visible:text-[#B9C5B1]'
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        darkMode
-          ? 'bg-[#240606] border-[#4A1515] text-[#B9C5B1]'
-          : 'bg-[#B9C5B1] border-[#8E9B87] text-[#590D0D]'
-      }`}
-    >
-      <div className="flex items-stretch h-14">
-        {/* Kolom 1: Logo Kiri dengan garis pembatas kanan */}
-        <a
-          href="#"
-          className={`px-6 flex items-center text-2xl font-black tracking-tighter lowercase border-r ${
-            darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
-          }`}
-        >
-          firanda.
-        </a>
-
-        {/* Kolom 2: Jam Berjalan di Tengah */}
-        <div className="flex-1 overflow-hidden flex items-center">
-          <div className="animate-marquee whitespace-nowrap flex items-center">
-            <TickerItems />
-            <TickerItems />
-            <TickerItems />
-          </div>
-        </div>
-
-        {/* Kolom 3: Tombol LIGHT/DARK dengan kotak kecil */}
-        <button
-          onClick={() => setDarkMode(!darkMode)}
-          className={`px-5 flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest border-l cursor-pointer transition-opacity hover:opacity-75 ${
-            darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
-          }`}
-        >
-          <span>{darkMode ? 'LIGHT' : 'DARK'}</span>
-          <span
-            className={`w-3 h-3 border inline-block ${
-              darkMode
-                ? 'border-[#B9C5B1] bg-transparent'
-                : 'border-[#590D0D] bg-[#590D0D]'
+    <>
+      <header
+        className={`sticky top-0 z-50 w-full border-b transition-colors duration-300 ${headerClass}`}
+      >
+        <div className="flex h-14 w-full items-stretch">
+          <Link
+            to={page === 'home' ? '#home' : '/index.html#home'}
+            aria-label="Firanda home"
+            className={`roll-button flex items-center border-r px-4 text-2xl font-black lowercase tracking-tighter sm:px-6 lg:w-1/4 lg:shrink-0 ${
+              darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
             }`}
-          />
-        </button>
+          >
+            <RollingText>firanda.</RollingText>
+          </Link>
 
-        {/* Kolom 4: Tombol Menu Garis Dua (=) */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle Menu"
-          className={`px-5 flex flex-col justify-center gap-1.5 border-l cursor-pointer transition-opacity hover:opacity-75 ${
-            darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
-          }`}
-        >
-          <span
-            className={`w-6 h-[1.5px] block transition-transform ${
-              darkMode ? 'bg-[#B9C5B1]' : 'bg-[#590D0D]'
-            } ${menuOpen ? 'rotate-45 translate-y-[3.5px]' : ''}`}
-          />
-          <span
-            className={`w-6 h-[1.5px] block transition-transform ${
-              darkMode ? 'bg-[#B9C5B1]' : 'bg-[#590D0D]'
-            } ${menuOpen ? '-rotate-45 -translate-y-1' : ''}`}
-          />
-        </button>
-      </div>
+          <div className="flex min-w-0 flex-1 items-center overflow-hidden lg:w-1/2 lg:flex-none">
+            <div
+              className="animate-marquee flex items-center whitespace-nowrap"
+              aria-hidden="true"
+            >
+              <TickerItems darkMode={darkMode} times={times} />
+              <TickerItems darkMode={darkMode} times={times} />
+            </div>
+          </div>
 
-      {/* Dropdown Menu saat tombol garis dua diklik */}
+          <button
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+            aria-pressed={darkMode}
+            className={`roll-button group flex cursor-pointer items-center justify-end gap-2.5 border-l px-3 pr-6 font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-current sm:pr-7 sm:text-xs lg:w-1/5 lg:shrink-0 lg:pr-8 ${inverseHoverClass} ${
+              darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
+            }`}
+          >
+            <RollingText>{darkMode ? 'DARK' : 'LIGHT'}</RollingText>
+            <span className="relative inline-block h-3 w-3 border border-current before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:origin-left before:bg-current" />
+          </button>
+
+          <button
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            className={`flex cursor-pointer items-center justify-center border-l px-4 transition-colors sm:px-5 lg:w-[5%] lg:shrink-0 lg:px-0 ${inverseHoverClass} ${
+              darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
+            }`}
+          >
+            <span className="sr-only">Open menu</span>
+            <span className="flex flex-col gap-1.5" aria-hidden="true">
+              <span className="block h-px w-6 bg-current" />
+              <span className="block h-px w-6 bg-current" />
+            </span>
+          </button>
+        </div>
+      </header>
+
       {menuOpen && (
-        <nav
-          className={`border-t px-6 py-6 flex flex-col sm:flex-row justify-end gap-6 sm:gap-10 text-lg font-bold lowercase ${
-            darkMode
-              ? 'bg-[#240606] border-[#4A1515]'
-              : 'bg-[#B9C5B1] border-[#8E9B87]'
-          }`}
+        <aside
+          id="primary-navigation"
+          aria-label="Site navigation"
+          className={`animate-menu-in fixed inset-y-0 right-0 z-60 flex h-dvh w-full flex-col overflow-y-auto border-l border-current/20 sm:w-[34vw] sm:min-w-88 sm:max-w-160 ${menuClass}`}
         >
-          <a
-            href="#about"
-            onClick={() => setMenuOpen(false)}
-            className="hover:opacity-60"
-          >
-            about.
-          </a>
-          <a
-            href="#works"
-            onClick={() => setMenuOpen(false)}
-            className="hover:opacity-60"
-          >
-            works.
-          </a>
-          <a
-            href="#services"
-            onClick={() => setMenuOpen(false)}
-            className="hover:opacity-60"
-          >
-            services.
-          </a>
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="hover:opacity-60"
-          >
-            contact.
-          </a>
-        </nav>
+          <div className="flex h-24 shrink-0 justify-end border-b border-current/20">
+            <button
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className={`flex w-24 items-center justify-center border-l border-current/20 transition-colors ${inverseHoverClass}`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-7 w-7 fill-none stroke-current"
+                strokeWidth="1.5"
+              >
+                <path d="M4 4l16 16M20 4L4 20" />
+              </svg>
+            </button>
+          </div>
+
+          <nav className="flex min-h-0 flex-1 flex-col">
+            {navigationItems.map(({ number, label, href }, index) => (
+              <Link
+                key={label}
+                to={href}
+                onClick={() => setMenuOpen(false)}
+                className={`roll-button group flex flex-1 items-center gap-5 border-b border-current/20 px-6 transition-colors duration-300 ${inverseHoverClass}`}
+              >
+                <span className="font-mono text-[10px] tracking-widest">
+                  {number}
+                </span>
+                <span className="text-4xl font-extrabold lowercase tracking-tight sm:text-5xl">
+                  <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
+                    {label}
+                  </RollingText>
+                </span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex min-h-24 shrink-0 items-center justify-between gap-4 px-5 font-mono text-[10px] uppercase tracking-widest sm:px-7 sm:text-xs">
+            {socialLinks.map(({ label, href }, index) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="roll-button inline-block"
+              >
+                <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
+                  {label}
+                </RollingText>
+              </a>
+            ))}
+          </div>
+        </aside>
       )}
-    </header>
+    </>
   )
 }

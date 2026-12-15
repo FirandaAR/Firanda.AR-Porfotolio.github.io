@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 :root {
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 body {
@@ -11,6 +11,62 @@ body {
 
 .font-mono {
   font-family: var(--font-mono);
+}
+
+.about-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-color-heading__word {
+  display: inline-block;
+  margin-right: 0.22em;
+  color: var(--heading-muted-color);
+  transition:
+    color 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--word-index, 0) * 120ms);
+}
+
+.scroll-color-heading[data-colored='true'] .scroll-color-heading__word {
+  color: var(--heading-active-color);
+}
+
+.about-image-reveal img {
+  opacity: 0;
+  transform: scale(1.05);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image-reveal[data-revealed='true'] img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about-tag {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.about-toolkit[data-revealed='true'] .about-tag {
+  animation: about-tag-in 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--tag-index, 0) * 30ms);
+}
+
+@keyframes about-tag-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @layer utilities {
@@ -32,8 +88,172 @@ body {
   .animate-marquee:hover {
     animation-play-state: paused;
   }
+
+  @keyframes menu-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-menu-in {
+    animation: menu-in 300ms ease-out both;
+  }
+
+  .roll-button {
+    transition:
+      background-color 350ms ease,
+      color 350ms ease;
+  }
+
+  .rolling-label {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+
+  .rolling-label__original {
+    display: inline-block;
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .rolling-label::after {
+    position: absolute;
+    inset: 0;
+    content: attr(data-roll-text);
+    transform: translateY(105%);
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .roll-button:not(:disabled):hover .rolling-label__original,
+  .roll-button:not(:disabled):focus-visible .rolling-label__original {
+    transform: translateY(-105%);
+  }
+
+  .roll-button:not(:disabled):hover .rolling-label::after,
+  .roll-button:not(:disabled):focus-visible .rolling-label::after {
+    transform: translateY(0);
+  }
+
+  .rolling-label[data-roll-direction='down'] .rolling-label__original {
+    transform: translateY(0);
+  }
+
+  .roll-button:not(:disabled):hover
+    .rolling-label[data-roll-direction='down']
+    .rolling-label__original,
+  .roll-button:not(:disabled):focus-visible
+    .rolling-label[data-roll-direction='down']
+    .rolling-label__original {
+    transform: translateY(105%);
+  }
+
+  .rolling-label[data-roll-direction='down']::after {
+    transform: translateY(-105%);
+  }
+
+  .roll-button:not(:disabled):hover
+    .rolling-label[data-roll-direction='down']::after,
+  .roll-button:not(:disabled):focus-visible
+    .rolling-label[data-roll-direction='down']::after {
+    transform: translateY(0);
+  }
+
+  [data-theme='light'] .roll-button:not(:disabled):hover,
+  [data-theme='light'] .roll-button:not(:disabled):focus-visible {
+    background-color: #590d0d;
+    color: #b9c5b1;
+  }
+
+  [data-theme='dark'] .roll-button:not(:disabled):hover,
+  [data-theme='dark'] .roll-button:not(:disabled):focus-visible {
+    background-color: #b9c5b1;
+    color: #240606;
+  }
+
+  [data-theme='light'] .roll-button--filled:not(:disabled):hover,
+  [data-theme='light'] .roll-button--filled:not(:disabled):focus-visible {
+    background-color: #b9c5b1;
+    color: #590d0d;
+  }
+
+  [data-theme='dark'] .roll-button--filled:not(:disabled):hover,
+  [data-theme='dark'] .roll-button--filled:not(:disabled):focus-visible {
+    background-color: #240606;
+    color: #b9c5b1;
+  }
+
+  @keyframes theme-wipe-from-left {
+    from {
+      clip-path: polygon(0 0, 0 0, -10% 100%, -10% 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 110% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  .theme-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    animation: theme-wipe-from-left 300ms linear forwards;
+  }
+
+  .theme-wipe-dark {
+    background-color: #240606;
+  }
+
+  .theme-wipe-light {
+    background-color: #b9c5b1;
+  }
+
+  .theme-snap,
+  .theme-snap * {
+    transition-duration: 0ms !important;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-menu-in {
+    animation: none;
+  }
+
+  .theme-wipe {
+    animation-duration: 1ms;
+  }
+
+  .roll-button,
+  .rolling-label__original,
+  .rolling-label::after {
+    transition-duration: 0ms !important;
+  }
+
+  .about-reveal,
+  .about-image-reveal img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-tag {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+
+  .scroll-color-heading__word {
+    color: var(--heading-active-color);
+    transition: none;
+  }
 }
