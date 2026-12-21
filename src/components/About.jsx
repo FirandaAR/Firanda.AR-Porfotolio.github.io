@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import RollingText from './RollingText'
 
 export default function About({ darkMode }) {
@@ -32,8 +33,8 @@ export default function About({ darkMode }) {
             </p>
           </div>
 
-          <a
-            href="#works"
+          <Link
+            to="/projects"
             className={`roll-button inline-block w-fit self-start border px-5 py-2.5 font-mono text-xs uppercase tracking-widest transition-colors ${
               darkMode
                 ? 'border-[#B9C5B1] hover:bg-[#B9C5B1] hover:text-[#240606]'
@@ -41,7 +42,7 @@ export default function About({ darkMode }) {
             }`}
           >
             <RollingText>LEARN MORE</RollingText>
-          </a>
+          </Link>
         </div>
 
         <div className="min-h-80 overflow-hidden md:col-span-7 md:min-h-144">

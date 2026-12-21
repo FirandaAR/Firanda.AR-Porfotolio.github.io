@@ -1,34 +1,8 @@
 export const projectsData = [
   {
-    id: 'tasmi-juz-28',
-    title: "Tasmi' Juz 28",
-    subtitle: 'Setoran Juz 28 Sekali Duduk',
-    categories: ['DINIYYAH', 'TAHFIDZ', 'VIDEO'],
-    description:
-      'Setoran hafalan Juz 28 sekali duduk di SMAIT HSI Boarding School.',
-    image: '/images/Al-Quran.jpg',
-    details: [
-      { label: 'Juz', info: 'Juz 28' },
-      { label: 'Kegiatan', info: 'Setoran hafalan sekali duduk' },
-    ],
-  },
-  {
-    id: 'tasmi-juz-29',
-    title: "Tasmi' Juz 29",
-    subtitle: 'Setoran Juz 29 Sekali Duduk',
-    categories: ['DINIYYAH', 'TAHFIDZ', 'VIDEO'],
-    description:
-      'Setoran hafalan Juz 29 sekali duduk di SMAIT HSI Boarding School.',
-    image: '/images/Al-Quran.jpg',
-    details: [
-      { label: 'Juz', info: 'Juz 29' },
-      { label: 'Kegiatan', info: 'Setoran hafalan sekali duduk' },
-    ],
-  },
-  {
     id: 'tasmi-juz-30',
     title: "Tasmi' Juz 30",
-    subtitle: 'Setoran Juz 30 Sekali Duduk',
+    subtitle: 'SETORAN JUZ 30 SEKALI DUDUK',
     categories: ['DINIYYAH', 'TAHFIDZ', 'VIDEO'],
     description:
       'Setoran hafalan Juz 30 sekali duduk di SMAIT HSI Boarding School.',
@@ -39,9 +13,50 @@ export const projectsData = [
     ],
   },
   {
+    id: 'tasmi-juz-29',
+    title: "Tasmi' Juz 29",
+    subtitle: 'SETORAN JUZ 29 SEKALI DUDUK',
+    categories: ['DINIYYAH', 'TAHFIDZ', 'VIDEO'],
+    description:
+      'Setoran hafalan Juz 29 sekali duduk di SMAIT HSI Boarding School.',
+    image: '/images/Al-Quran.jpg',
+    details: [
+      { label: 'Juz', info: 'Juz 29' },
+      { label: 'Kegiatan', info: 'Setoran hafalan sekali duduk' },
+    ],
+  },
+  {
+    id: 'tasmi-juz-28',
+    title: "Tasmi' Juz 28",
+    subtitle: 'SETORAN JUZ 28 SEKALI DUDUK',
+    categories: ['DINIYYAH', 'TAHFIDZ', 'VIDEO'],
+    description:
+      'Setoran hafalan Juz 28 sekali duduk di SMAIT HSI Boarding School.',
+    image: '/images/Al-Quran.jpg',
+    details: [
+      { label: 'Juz', info: 'Juz 28' },
+      { label: 'Kegiatan', info: 'Setoran hafalan sekali duduk' },
+    ],
+  },
+  {
+    id: 'dapur-neo',
+    title: 'Dapur Neo',
+    subtitle: 'BUKU RESEP PRIBADI',
+    categories: ['IT', 'WEB DEVELOPMENT'],
+    description:
+      'Buku resep pribadi berbasis web untuk menyimpan dan menelusuri koleksi resep masakan secara rapi.',
+    image: '/images/dapur.jpg',
+    url: 'https://neo-recipe-three.vercel.app/',
+    previewUrl: 'https://neo-recipe-three.vercel.app/',
+    details: [
+      { label: 'Jenis', info: 'Buku resep pribadi berbasis web' },
+      { label: 'Kategori', info: 'Web development, recipe app' },
+    ],
+  },
+  {
     id: 'arabic-project',
     title: 'Arabic Project',
-    subtitle: 'Vlog, Short Film & Podcast',
+    subtitle: 'VLOG, SHORT FILM & PODCAST',
     categories: ['LANGUAGE', 'DINIYYAH', 'CONTENT CREATION'],
     description:
       'Creative Arabic language works produced at boarding school, featuring daily vlogs, short films, and Arabic podcasts.',
@@ -61,7 +76,7 @@ export const projectsData = [
   {
     id: 'english-project',
     title: 'English Project',
-    subtitle: 'Vlog, Film & Podcast Series',
+    subtitle: 'VLOG, FILM & PODCAST SERIES',
     categories: ['LANGUAGE', 'CONTENT CREATION', 'PUBLIC SPEAKING'],
     description:
       'English communication and storytelling projects including cinematic vlogs, short movies, and podcast episodes.',
@@ -75,8 +90,8 @@ export const projectsData = [
   {
     id: 'stockbiz-react-app',
     title: 'StockBiz App',
-    subtitle: 'React.js Business & Inventory App',
-    categories: ['IT', 'WEB DEVELOPMENT', 'REACT.JS'],
+    subtitle: 'REACT JS BUSINESS & INVENTORY APP',
+    categories: ['IT', 'WEB DEVELOPMENT', 'REACT JS'],
     description:
       'A modern web application built with React.js designed to manage product stock, track business transactions, and simplify inventory workflow.',
     image: '/images/React.jpg',
@@ -90,11 +105,11 @@ export const projectsData = [
   },
   {
     id: 'sipustaka-project',
-    title: 'SiPustaka',
-    subtitle: 'Website Perpustakaan Dinamis',
-    categories: ['WEB DEVELOPMENT', 'DATABASE', 'SQL'],
+    title: 'SIPustaka',
+    subtitle: 'WEBSITE PERPUSTAKAAN DINAMIS',
+    categories: ['IT', 'WEB DEVELOPMENT', 'DATABASE', 'SQL'],
     description:
-      'Proyek website perpustakaan dinamis dengan identitas visual SiPustaka.',
+      'Proyek website perpustakaan dinamis dengan identitas visual SIPustaka.',
     image: '/images/sipustaka.png',
     details: [
       { label: 'Jenis', info: 'Website perpustakaan dinamis' },

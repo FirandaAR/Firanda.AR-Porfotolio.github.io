@@ -52,6 +52,21 @@ body {
   transform: scale(1);
 }
 
+.work-card-enter {
+  animation: work-card-enter 250ms ease-out both;
+}
+
+@keyframes work-card-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .about-tag {
   opacity: 0;
   transform: translateY(12px);
@@ -250,6 +265,10 @@ html {
     transform: none;
     animation: none !important;
     transition-duration: 0ms !important;
+  }
+
+  .work-card-enter {
+    animation: none;
   }
 
   .scroll-color-heading__word {

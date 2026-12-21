@@ -12,7 +12,7 @@ export default function HomePage({ darkMode }) {
     <>
       <section
         id="home"
-        className="w-full md:flex md:min-h-[calc(100svh-3.5rem)] md:flex-col"
+        className="w-full scroll-mt-14 md:flex md:min-h-[calc(100svh-3.5rem)] md:flex-col"
       >
         <div
           className={`grid grid-cols-1 border-b md:h-[48svh] md:flex-none md:grid-cols-12 ${borderClass}`}

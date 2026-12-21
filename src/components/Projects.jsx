@@ -2,18 +2,48 @@ import { useState } from 'react'
 import { projectsData } from '../data/projects'
 import RollingText from './RollingText'
 
+function ProjectPreview({ project, className }) {
+  if (project.previewUrl) {
+    return (
+      <iframe
+        src={project.previewUrl}
+        title={`${project.title} live preview`}
+        loading="lazy"
+        tabIndex="-1"
+        className={`h-full w-full border-0 ${className}`}
+      />
+    )
+  }
+
+  return (
+    <img
+      src={project.image}
+      alt={project.title}
+      loading="lazy"
+      className={`h-full w-full object-cover ${className}`}
+    />
+  )
+}
+
 export default function Projects({ darkMode, onSelectProject }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const borderClass = darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
+  const selectedProjects = projectsData.filter(
+    (project) => project.id !== 'dapur-neo'
+  )
 
-  const currentProject = projectsData[activeIndex]
+  const currentProject = selectedProjects[activeIndex]
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? projectsData.length - 1 : prev - 1))
+    setActiveIndex((prev) =>
+      prev === 0 ? selectedProjects.length - 1 : prev - 1
+    )
   }
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === projectsData.length - 1 ? 0 : prev + 1))
+    setActiveIndex((prev) =>
+      prev === selectedProjects.length - 1 ? 0 : prev + 1
+    )
   }
 
   return (
@@ -36,7 +66,7 @@ export default function Projects({ darkMode, onSelectProject }) {
         <div
           className={`lg:col-span-2 p-4 flex lg:flex-col gap-3 overflow-x-auto border-b lg:border-b-0 lg:border-r ${borderClass}`}
         >
-          {projectsData.map((project, idx) => (
+          {selectedProjects.map((project, idx) => (
             <button
               key={project.id}
               onClick={() => setActiveIndex(idx)}
@@ -48,10 +78,9 @@ export default function Projects({ darkMode, onSelectProject }) {
                   : 'border-transparent opacity-45 hover:opacity-80'
               }`}
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover"
+              <ProjectPreview
+                project={project}
+                className="pointer-events-none"
               />
             </button>
           ))}
@@ -98,10 +127,9 @@ export default function Projects({ darkMode, onSelectProject }) {
 
           {/* Gambar Utama Proyek */}
           <div className="h-72 sm:h-96 overflow-hidden bg-neutral-900">
-            <img
-              src={currentProject.image}
-              alt={currentProject.title}
-              className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            <ProjectPreview
+              project={currentProject}
+              className="object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
 

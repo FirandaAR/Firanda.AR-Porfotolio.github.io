@@ -2,55 +2,51 @@ import { Link } from 'react-router-dom'
 import RollingText from './RollingText'
 
 export default function Contact({ darkMode, showContactSection = true }) {
-  const borderClass = darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
-  const accentClass = darkMode
-    ? 'bg-[#B9C5B1] text-[#240606]'
-    : 'bg-[#590D0D] text-[#E4E8DF]'
+  const ctaSurfaceClass = darkMode ? 'bg-[#240606]' : 'bg-[#C5D3BE]'
+  const ctaInkClass = darkMode ? 'text-[#B9C5B1]' : 'text-[#2B3528]'
+  const ctaBorderClass = darkMode
+    ? 'border-[#B9C5B1]/25'
+    : 'border-[#3C4A38]/25'
+  const ctaAccentClass = darkMode ? 'text-[#C5D3BE]' : 'text-[#781A18]'
   const footerClass = darkMode
-    ? 'bg-[#B9C5B1] text-[#590D0D]'
-    : 'bg-[#590D0D] text-[#B9C5B1]'
+    ? 'bg-[#B9C5B1] text-[#240606]'
+    : 'bg-[#781A18] text-[#C5D3BE]'
   return (
     <>
       {showContactSection && (
-        <section id="contact" className={`grid grid-cols-1 md:grid-cols-12 border-b ${borderClass}`}>
-          <div className={`md:col-span-8 px-6 py-14 sm:py-20 border-b md:border-b-0 md:border-r ${borderClass}`}>
-            <span className="mb-5 block font-mono text-xs uppercase tracking-widest">
-              HAVE A PROJECT IN MIND?
+        <section
+          id="contact"
+          className={`grid grid-cols-1 border-y ${ctaSurfaceClass} ${ctaInkClass} ${ctaBorderClass} md:grid-cols-2`}
+        >
+          <div
+            className={`flex flex-col items-start justify-center border-b px-6 py-14 sm:px-10 sm:py-20 md:border-b-0 md:border-r lg:px-14 ${ctaBorderClass}`}
+          >
+            <span className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em]">
+              WANT TO
             </span>
-            <h2 className="mb-8 text-6xl font-extrabold lowercase leading-[0.9] tracking-tighter sm:text-7xl lg:text-8xl">
-              want to
-              <br />
+            <h2
+              className={`mb-5 text-6xl font-extrabold lowercase leading-[0.85] tracking-[-0.05em] sm:text-7xl lg:text-8xl ${ctaAccentClass}`}
+            >
               chat?
             </h2>
-            <a
-              href="mailto:abdurrozzaq47@gmail.com"
-              className={`roll-button roll-button--filled inline-flex items-center gap-4 px-5 py-3 font-mono text-xs uppercase tracking-widest ${accentClass}`}
-            >
-              <RollingText>LET&apos;S TALK</RollingText>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div className="md:col-span-4 flex flex-col justify-between">
-            <p className="p-6 font-mono text-sm leading-relaxed opacity-80">
-              Have an idea, a question, or just want to say hello? My inbox is
-              always open.
+            <p className="mb-8 max-w-sm text-base leading-relaxed opacity-85">
+              Got a project in mind? I&apos;d love to hear about it.
             </p>
-            <div className={`border-t ${borderClass}`}>
-              <a
-                href="mailto:abdurrozzaq47@gmail.com"
-                className={`roll-button flex items-center justify-between gap-4 p-6 font-mono text-sm transition-colors ${
-                  darkMode
-                    ? 'hover:bg-[#B9C5B1] hover:text-[#240606]'
-                    : 'hover:bg-[#590D0D] hover:text-[#E4E8DF]'
-                }`}
-              >
-                <span className="break-all">
-                  <RollingText>abdurrozzaq47@gmail.com</RollingText>
-                </span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+            <Link
+              to="/contact"
+              className="roll-button inline-flex items-center justify-between gap-10 border border-current px-5 py-4 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-150 hover:bg-[#781A18] hover:text-[#C5D3BE] focus-visible:bg-[#781A18] focus-visible:text-[#C5D3BE]"
+            >
+              CONTACT ME
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="relative min-h-72 overflow-hidden sm:min-h-96 md:min-h-[32rem]">
+            <img
+              src="/images/firanda.jpeg"
+              alt="Firanda portrait"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-110"
+            />
           </div>
         </section>
       )}
@@ -58,19 +54,19 @@ export default function Contact({ darkMode, showContactSection = true }) {
       <footer className={footerClass}>
         <nav className="grid grid-cols-3 border-b border-current/20">
           <Link
-            to="/about.html"
+            to="/about"
             className="roll-button roll-button--filled flex min-h-24 items-center justify-center border-r border-current/20 text-xs font-mono uppercase tracking-widest sm:text-base"
           >
             <RollingText>About</RollingText>
           </Link>
           <Link
-            to="/projects.html"
+            to="/projects"
             className="roll-button roll-button--filled flex min-h-24 items-center justify-center border-r border-current/20 text-xs font-mono uppercase tracking-widest sm:text-base"
           >
             <RollingText direction="down">Projects</RollingText>
           </Link>
           <Link
-            to="/contact.html"
+            to="/contact"
             className="roll-button roll-button--filled flex min-h-24 items-center justify-center text-xs font-mono uppercase tracking-widest sm:text-base"
           >
             <RollingText>Contact</RollingText>
@@ -125,7 +121,8 @@ export default function Contact({ darkMode, showContactSection = true }) {
         </div>
 
         <Link
-          to="/index.html#home"
+          to="/"
+          onClick={() => window.scrollTo(0, 0)}
           aria-label="Firanda, back to top"
           className="block overflow-hidden border-t border-current/20 px-4 pt-8 text-center text-[clamp(6rem,20vw,18rem)] font-black lowercase leading-[0.72] tracking-[-0.09em] sm:text-left sm:pl-[12%]"
         >

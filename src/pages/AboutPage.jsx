@@ -154,7 +154,7 @@ export default function AboutPage({ darkMode }) {
         className={`grid grid-cols-1 border-b lg:grid-cols-12 ${borderClass}`}
       >
         <aside
-          className={`px-6 py-10 sm:px-8 sm:py-12 lg:col-span-5 lg:border-r lg:px-10 lg:py-12 ${borderClass} lg:sticky lg:top-26 lg:self-start`}
+          className={`px-6 py-10 sm:px-8 sm:py-12 lg:col-span-5 lg:flex lg:h-[calc(100svh-8rem)] lg:flex-col lg:border-r lg:px-10 lg:py-12 ${borderClass} lg:sticky lg:top-26 lg:self-start`}
         >
           <Reveal
             as="p"
@@ -169,18 +169,18 @@ export default function AboutPage({ darkMode }) {
           >
             This is me.
           </Reveal>
-          <Reveal className="about-image-reveal overflow-hidden">
+          <Reveal className="about-image-reveal overflow-hidden lg:min-h-0 lg:flex-1">
             <img
               src="/images/gw.jpg"
               alt="Firanda"
-              className="aspect-4/5 w-full max-w-104 object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
+              className="aspect-4/5 w-full max-w-104 object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02] lg:h-full lg:aspect-auto"
             />
           </Reveal>
           <Reveal
             as="p"
             className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] opacity-70"
           >
-            STUDIO, 2025
+            STUDIO, 2026
           </Reveal>
         </aside>
 

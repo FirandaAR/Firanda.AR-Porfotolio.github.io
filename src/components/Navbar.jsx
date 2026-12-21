@@ -10,9 +10,9 @@ const cities = [
 ]
 
 const navigationItems = [
-  { number: '01', label: 'about', href: '/about.html' },
-  { number: '02', label: 'projects', href: '/projects.html' },
-  { number: '03', label: 'contact', href: '/contact.html' },
+  { number: '01', label: 'about', href: '/about' },
+  { number: '02', label: 'projects', href: '/projects' },
+  { number: '03', label: 'contact', href: '/contact' },
 ]
 
 const socialLinks = [
@@ -47,7 +47,7 @@ function TickerItems({ darkMode, times }) {
   )
 }
 
-export default function Navbar({ darkMode, onToggleTheme, page = 'home' }) {
+export default function Navbar({ darkMode, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [times, setTimes] = useState({})
 
@@ -108,7 +108,8 @@ export default function Navbar({ darkMode, onToggleTheme, page = 'home' }) {
       >
         <div className="flex h-14 w-full items-stretch">
           <Link
-            to={page === 'home' ? '#home' : '/index.html#home'}
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
             aria-label="Firanda home"
             className={`roll-button flex items-center border-r px-4 text-2xl font-black lowercase tracking-tighter sm:px-6 lg:w-1/4 lg:shrink-0 ${
               darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'

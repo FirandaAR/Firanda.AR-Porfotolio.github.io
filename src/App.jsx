@@ -12,7 +12,8 @@ export default function App() {
   const [themeWipeTarget, setThemeWipeTarget] = useState(null)
   const [themeSnap, setThemeSnap] = useState(false)
   const themeSnapTimeout = useRef(null)
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
+  const routePath = pathname.replace(/\/+$/, '') || '/'
 
   useEffect(() => {
     return () => window.clearTimeout(themeSnapTimeout.current)
@@ -34,18 +35,14 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-    } else {
-      window.scrollTo(0, 0)
-    }
-  }, [pathname, hash])
+    window.scrollTo(0, 0)
+  }, [routePath])
   const page =
-    pathname === '/about.html'
+    routePath === '/about'
       ? 'about'
-      : pathname === '/projects.html'
+      : routePath === '/projects'
         ? 'projects'
-        : pathname === '/contact.html'
+        : routePath === '/contact'
           ? 'contact'
           : 'home'
 
@@ -58,23 +55,35 @@ export default function App() {
           : 'bg-[#B9C5B1] text-[#590D0D] selection:bg-[#590D0D] selection:text-[#B9C5B1]'
       }`}
     >
-      <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} page={page} />
+      <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
 
       <main>
         <Routes>
           <Route path="/" element={<HomePage darkMode={darkMode} />} />
-          <Route path="/index.html" element={<HomePage darkMode={darkMode} />} />
-          <Route path="/about.html" element={<AboutPage darkMode={darkMode} />} />
+          <Route path="/about" element={<AboutPage darkMode={darkMode} />} />
           <Route
-            path="/projects.html"
+            path="/projects"
             element={<AllProjectsPage darkMode={darkMode} />}
           />
-          <Route path="/contact.html" element={<ContactPage darkMode={darkMode} />} />
+          <Route path="/contact" element={<ContactPage darkMode={darkMode} />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
+          <Route path="/about.html" element={<Navigate to="/about" replace />} />
+          <Route
+            path="/projects.html"
+            element={<Navigate to="/projects" replace />}
+          />
+          <Route
+            path="/contact.html"
+            element={<Navigate to="/contact" replace />}
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <Contact darkMode={darkMode} showContactSection={page === 'home'} />
+      <Contact
+        darkMode={darkMode}
+        showContactSection={page === 'home' || page === 'projects'}
+      />
 
       {themeWipeTarget !== null && (
         <div
