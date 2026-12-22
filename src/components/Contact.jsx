@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import RollingText from './RollingText'
+import YoutubeLinks from './YoutubeLinks'
 
 export default function Contact({ darkMode, showContactSection = true }) {
   const ctaSurfaceClass = darkMode ? 'bg-[#240606]' : 'bg-[#C5D3BE]'
@@ -98,15 +99,7 @@ export default function Contact({ darkMode, showContactSection = true }) {
                 <RollingText direction="down">Instagram</RollingText>{' '}
                 <span aria-hidden="true">→</span>
               </a>
-              <a
-                href="https://www.youtube.com/@MPLIndonesia"
-                target="_blank"
-                rel="noreferrer"
-                className="roll-button roll-button--filled inline-block"
-              >
-                <RollingText>YouTube</RollingText>{' '}
-                <span aria-hidden="true">→</span>
-              </a>
+              <YoutubeLinks darkMode={darkMode} />
             </div>
           </div>
           <div className="flex min-h-64 flex-col justify-between p-6 sm:p-8 md:p-10">

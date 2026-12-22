@@ -6,6 +6,7 @@ import AboutPage from './pages/AboutPage'
 import AllProjectsPage from './pages/AllProjectsPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
+import ProjectCollectionPage from './pages/ProjectCollectionPage'
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -40,7 +41,7 @@ export default function App() {
   const page =
     routePath === '/about'
       ? 'about'
-      : routePath === '/projects'
+      : routePath === '/projects' || routePath.startsWith('/projects/')
         ? 'projects'
         : routePath === '/contact'
           ? 'contact'
@@ -64,6 +65,10 @@ export default function App() {
           <Route
             path="/projects"
             element={<AllProjectsPage darkMode={darkMode} />}
+          />
+          <Route
+            path="/projects/:projectId"
+            element={<ProjectCollectionPage darkMode={darkMode} />}
           />
           <Route path="/contact" element={<ContactPage darkMode={darkMode} />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />

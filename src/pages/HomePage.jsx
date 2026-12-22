@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import About from '../components/About'
 import Services from '../components/Services'
 import Projects from '../components/Projects'
@@ -6,6 +7,7 @@ import RollingText from '../components/RollingText'
 
 export default function HomePage({ darkMode }) {
   const [selectedProject, setSelectedProject] = useState(null)
+  const navigate = useNavigate()
   const borderClass = darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
 
   return (
@@ -91,7 +93,14 @@ export default function HomePage({ darkMode }) {
       <Services darkMode={darkMode} />
       <Projects
         darkMode={darkMode}
-        onSelectProject={(project) => setSelectedProject(project)}
+        onSelectProject={(project) => {
+          if (project.collectionPath) {
+            navigate(project.collectionPath)
+            return
+          }
+
+          setSelectedProject(project)
+        }}
       />
 
       {selectedProject && (
@@ -119,6 +128,23 @@ export default function HomePage({ darkMode }) {
                 </div>
               ))}
             </div>
+            {selectedProject.url && (
+              <a
+                href={selectedProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roll-button roll-button--filled mb-6 inline-flex items-center gap-2 bg-[#590D0D] px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#E4E8DF]"
+              >
+                <RollingText>
+                  {selectedProject.categories.includes('VIDEO')
+                    ? 'OPEN VIDEO'
+                    : selectedProject.categories.includes('WEB DEVELOPMENT')
+                      ? 'OPEN WEBSITE'
+                      : 'OPEN PROJECT'}
+                </RollingText>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
             <button
               onClick={() => setSelectedProject(null)}
               className="roll-button roll-button--filled px-4 py-2 bg-[#590D0D] text-[#E4E8DF] font-mono text-xs uppercase tracking-widest cursor-pointer"

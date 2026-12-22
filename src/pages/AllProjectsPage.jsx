@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { projectsData } from '../data/projects'
 
 const categories = [
@@ -83,6 +84,13 @@ function ProjectCard({ project, index }) {
         >
           {content}
         </a>
+      ) : project.collectionPath ? (
+        <Link
+          to={project.collectionPath}
+          className="group flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--works-accent)]"
+        >
+          {content}
+        </Link>
       ) : (
         <div className="group flex h-full flex-col">{content}</div>
       )}

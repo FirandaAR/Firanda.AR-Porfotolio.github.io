@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import RollingText from '../components/RollingText'
+import YoutubeLinks from '../components/YoutubeLinks'
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/FirandaAR' },
   { label: 'Instagram', href: 'https://www.instagram.com/firnotbad_/' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@MPLIndonesia' },
+  { label: 'YouTube' },
 ]
 
 export default function ContactPage({ darkMode }) {
@@ -189,18 +190,22 @@ export default function ContactPage({ darkMode }) {
             </h2>
             <div className="flex flex-col items-start gap-3 text-xl uppercase">
               {socialLinks.map((social, index) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="roll-button inline-block"
-                >
-                  <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
-                    {social.label}
-                  </RollingText>{' '}
-                  <span aria-hidden="true">↗</span>
-                </a>
+                social.label === 'YouTube' ? (
+                  <YoutubeLinks key={social.label} darkMode={darkMode} />
+                ) : (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="roll-button inline-block"
+                  >
+                    <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
+                      {social.label}
+                    </RollingText>{' '}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )
               ))}
               <a
                 href="mailto:abdurrozzaq47@gmail.com"

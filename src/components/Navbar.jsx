@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import RollingText from './RollingText'
+import YoutubeLinks from './YoutubeLinks'
 
 const cities = [
   { name: 'JAKARTA', timeZone: 'Asia/Jakarta', zone: 'WIB' },
@@ -17,7 +18,7 @@ const navigationItems = [
 
 const socialLinks = [
   { label: 'Instagram', href: 'https://www.instagram.com/firnotbad_/' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@MPLIndonesia' },
+  { label: 'YouTube' },
   { label: 'GitHub', href: 'https://github.com/FirandaAR' },
 ]
 
@@ -203,17 +204,21 @@ export default function Navbar({ darkMode, onToggleTheme }) {
 
           <div className="flex min-h-24 shrink-0 items-center justify-between gap-4 px-5 font-mono text-[10px] uppercase tracking-widest sm:px-7 sm:text-xs">
             {socialLinks.map(({ label, href }, index) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="roll-button inline-block"
-              >
-                <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
-                  {label}
-                </RollingText>
-              </a>
+              label === 'YouTube' ? (
+                <YoutubeLinks key={label} darkMode={darkMode} />
+              ) : (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="roll-button inline-block"
+                >
+                  <RollingText direction={index % 2 === 0 ? 'up' : 'down'}>
+                    {label}
+                  </RollingText>
+                </a>
+              )
             ))}
           </div>
         </aside>
