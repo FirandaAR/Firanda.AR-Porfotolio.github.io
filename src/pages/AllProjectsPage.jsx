@@ -16,6 +16,8 @@ const categories = [
   'REACT JS',
   'DATABASE',
   'SQL',
+  'TAILWIND CSS',
+  'LANDING PAGE',
 ]
 
 function ProjectArtwork({ project, className = '', showLivePreview = false }) {
@@ -157,7 +159,7 @@ export default function AllProjectsPage({ darkMode }) {
         <div className="flex min-h-[22rem] flex-col justify-between border-b border-[var(--works-line)] px-6 py-8 sm:px-10 lg:min-h-[36rem] lg:border-b-0 lg:border-r lg:px-14 lg:py-12">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] sm:text-xs">
             <span>PORTFOLIO / SELECTED PROJECTS</span>
-            <span>01 — 08</span>
+            <span>01 — 09</span>
           </div>
           <h1 className="text-[clamp(4rem,11vw,13rem)] font-extrabold lowercase leading-[0.78] tracking-[-0.04em] text-[var(--works-accent)]">
             projects.

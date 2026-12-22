@@ -454,6 +454,49 @@ html {
     transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.transition-loader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #b9c5b1;
+  color: #590d0d;
+  animation: transition-loader-exit 900ms ease 350ms forwards;
+}
+
+.transition-loader__grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    rgba(60, 74, 56, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: calc(100vw / 12) 100%;
+}
+
+.transition-loader__name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  line-height: 0.8;
+}
+
+.transition-loader__name span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(35%) rotateX(-45deg);
+  filter: blur(8px);
+  animation: transition-loader-letter 650ms
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--letter-index) * 55ms);
+}
+
 .preloader--exiting {
   animation: preloader-fade-out 350ms ease 550ms forwards;
 }
@@ -492,6 +535,25 @@ html {
 }
 
 @keyframes preloader-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes transition-loader-letter {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes transition-loader-exit {
+  0%,
+  65% {
+    opacity: 1;
+  }
   to {
     opacity: 0;
     visibility: hidden;
@@ -537,6 +599,12 @@ html {
   }
 
   .preloader--exiting {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .transition-loader,
+  .transition-loader__name span {
     animation-duration: 1ms;
     animation-delay: 0ms;
   }

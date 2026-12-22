@@ -166,4 +166,18 @@ export const projectsData = [
       { label: 'Teknologi', info: 'SQL' },
     ],
   },
+  {
+    id: 'yakult-landing-page',
+    title: 'Yakult Landing Page',
+    subtitle: 'TAILWIND CSS WEBSITE SLICING',
+    categories: ['IT', 'WEB DEVELOPMENT', 'TAILWIND CSS', 'LANDING PAGE'],
+    description:
+      'Proyek slicing landing page Yakult dengan desain responsif menggunakan Tailwind CSS.',
+    image: '/images/yakult-landing.jpg',
+    url: 'https://firandaar.github.io/Slicing-Yakult.github.io/',
+    details: [
+      { label: 'Jenis', info: 'Responsive landing page' },
+      { label: 'Teknologi', info: 'HTML, Tailwind CSS, JavaScript' },
+    ],
+  },
 ]
