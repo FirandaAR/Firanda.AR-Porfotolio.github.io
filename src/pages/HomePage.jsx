@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import About from '../components/About'
 import Services from '../components/Services'
 import Projects from '../components/Projects'
+import Certificates from '../components/Certificates'
 import RollingText from '../components/RollingText'
 
 export default function HomePage({ darkMode, isRevealed }) {
@@ -112,6 +113,7 @@ export default function HomePage({ darkMode, isRevealed }) {
           setSelectedProject(project)
         }}
       />
+      <Certificates darkMode={darkMode} />
 
       {selectedProject && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
