@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projectsData } from '../data/projects'
+import ScrollReveal from '../components/ScrollReveal'
 
 const categories = [
   'ALL',
@@ -43,7 +44,7 @@ function ProjectArtwork({ project, className = '', showLivePreview = false }) {
 function ProjectCard({ project, index }) {
   const content = (
     <>
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--works-line)]">
+      <div className="relative aspect-4/3 overflow-hidden border-b border-[var(--works-line)]">
         <ProjectArtwork project={project} />
         <span className="absolute left-4 top-4 bg-[var(--works-accent)] px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--works-surface)]">
           PROJECT / {String(index + 1).padStart(2, '0')}
@@ -74,7 +75,11 @@ function ProjectCard({ project, index }) {
   )
 
   return (
-    <article className="work-card-enter flex min-w-0 flex-col border-r border-b border-[var(--works-line)]">
+    <ScrollReveal
+      as="article"
+      delay={(index % 3) * 70}
+      className="flex min-w-0 flex-col border-r border-b border-[var(--works-line)]"
+    >
       {project.url ? (
         <a
           href={project.url}
@@ -94,7 +99,7 @@ function ProjectCard({ project, index }) {
       ) : (
         <div className="group flex h-full flex-col">{content}</div>
       )}
-    </article>
+    </ScrollReveal>
   )
 }
 
@@ -145,7 +150,10 @@ export default function AllProjectsPage({ darkMode }) {
       style={themeStyle}
       className="bg-[var(--works-bg)] text-[var(--works-ink)]"
     >
-      <header className="grid grid-cols-1 border-b border-[var(--works-line)] lg:grid-cols-[65%_35%]">
+      <ScrollReveal
+        as="header"
+        className="grid grid-cols-1 border-b border-[var(--works-line)] lg:grid-cols-[65%_35%]"
+      >
         <div className="flex min-h-[22rem] flex-col justify-between border-b border-[var(--works-line)] px-6 py-8 sm:px-10 lg:min-h-[36rem] lg:border-b-0 lg:border-r lg:px-14 lg:py-12">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] sm:text-xs">
             <span>PORTFOLIO / SELECTED PROJECTS</span>
@@ -168,7 +176,7 @@ export default function AllProjectsPage({ darkMode }) {
             FIRANDA / 2026
           </span>
         </div>
-      </header>
+      </ScrollReveal>
 
       <section
         aria-labelledby="featured-heading"

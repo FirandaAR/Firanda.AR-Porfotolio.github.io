@@ -48,7 +48,12 @@ function TickerItems({ darkMode, times }) {
   )
 }
 
-export default function Navbar({ darkMode, onToggleTheme }) {
+export default function Navbar({
+  darkMode,
+  onToggleTheme,
+  isRevealed,
+  onLogoClick,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [times, setTimes] = useState({})
 
@@ -105,12 +110,17 @@ export default function Navbar({ darkMode, onToggleTheme }) {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full border-b transition-colors duration-300 ${headerClass}`}
+        className={`sticky top-0 z-50 w-full border-b transition-colors duration-300 ${
+          isRevealed ? 'navbar-intro' : 'navbar-preloading'
+        } ${headerClass}`}
       >
         <div className="flex h-14 w-full items-stretch">
           <Link
             to="/"
-            onClick={() => window.scrollTo(0, 0)}
+            onClick={(event) => {
+              event.preventDefault()
+              onLogoClick()
+            }}
             aria-label="Firanda home"
             className={`roll-button flex items-center border-r px-4 text-2xl font-black lowercase tracking-tighter sm:px-6 lg:w-1/4 lg:shrink-0 ${
               darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'

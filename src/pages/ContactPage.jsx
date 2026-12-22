@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import RollingText from '../components/RollingText'
+import ScrollReveal from '../components/ScrollReveal'
 import YoutubeLinks from '../components/YoutubeLinks'
 
 const socialLinks = [
@@ -78,17 +79,24 @@ export default function ContactPage({ darkMode }) {
 
   return (
     <>
-      <header className={`border-b px-6 pb-10 pt-16 ${borderClass}`}>
+      <ScrollReveal
+        as="header"
+        className={`border-b px-6 pb-10 pt-16 ${borderClass}`}
+        variant="left"
+      >
         <span className="mb-2 block font-mono text-xs uppercase tracking-widest">
           CONTACT / SAY HELLO
         </span>
         <h1 className="text-6xl font-extrabold lowercase leading-none tracking-tighter sm:text-7xl lg:text-8xl">
           let&apos;s talk.
         </h1>
-      </header>
+      </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-12">
-        <section className={`border-b p-6 sm:p-8 md:col-span-7 md:border-b-0 md:border-r md:p-10 ${borderClass}`}>
+        <ScrollReveal
+          as="section"
+          className={`border-b p-6 sm:p-8 md:col-span-7 md:border-b-0 md:border-r md:p-10 ${borderClass}`}
+        >
           <h2 className="mb-2 text-2xl font-extrabold">Send me a message</h2>
           <p className="mb-8 font-mono text-sm leading-relaxed opacity-75">
             Fill out the form and I&apos;ll get back to you as soon as I can.
@@ -181,9 +189,13 @@ export default function ContactPage({ darkMode }) {
               </p>
             )}
           </form>
-        </section>
+        </ScrollReveal>
 
-        <aside className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5 md:p-10">
+        <ScrollReveal
+          as="aside"
+          delay={100}
+          className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5 md:p-10"
+        >
           <div>
             <h2 className="mb-4 font-mono text-xs font-bold uppercase tracking-widest opacity-65">
               Find me elsewhere
@@ -221,7 +233,7 @@ export default function ContactPage({ darkMode }) {
             <br />
             Open to thoughtful collaborations.
           </p>
-        </aside>
+        </ScrollReveal>
       </div>
     </>
   )

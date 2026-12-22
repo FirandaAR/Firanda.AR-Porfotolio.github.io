@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { projectsData } from '../data/projects'
 import RollingText from './RollingText'
+import ScrollReveal from './ScrollReveal'
 
 function ProjectPreview({ project, className }) {
   if (project.previewUrl) {
@@ -49,14 +50,17 @@ export default function Projects({ darkMode, onSelectProject }) {
   return (
     <section id="projects" className={`border-b ${borderClass}`}>
       {/* Header Judul "SELECTED projects." */}
-      <div className={`px-6 pt-16 pb-10 border-b ${borderClass}`}>
+      <ScrollReveal
+        className={`px-6 pt-16 pb-10 border-b ${borderClass}`}
+        variant="left"
+      >
         <span className="block text-xs font-mono uppercase tracking-widest mb-2">
           SELECTED
         </span>
         <h2 className="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-none lowercase">
           projects.
         </h2>
-      </div>
+      </ScrollReveal>
 
       {/* Grid Utama 3 Kolom (Thumbnail Kiri | Kartu Marun Tengah | Potret Kanan) */}
       <div
@@ -87,7 +91,9 @@ export default function Projects({ darkMode, onSelectProject }) {
         </div>
 
         {/* Kolom Tengah (6 Kolom): Kartu Detail Marun + Gambar + Navigasi Panah */}
-        <div
+        <ScrollReveal
+          as="div"
+          delay={100}
           className={`lg:col-span-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${borderClass}`}
         >
           {/* Blok Atas Berwarna Merah Marun (Persis Mijobello) */}
@@ -158,7 +164,7 @@ export default function Projects({ darkMode, onSelectProject }) {
               <RollingText direction="down">→</RollingText>
             </button>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Kolom Kanan (4 Kolom): Foto Potret Samping */}
         <div className="lg:col-span-4 relative min-h-96 overflow-hidden flex items-end justify-center">

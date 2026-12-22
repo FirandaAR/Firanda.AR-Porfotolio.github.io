@@ -5,7 +5,7 @@ import Services from '../components/Services'
 import Projects from '../components/Projects'
 import RollingText from '../components/RollingText'
 
-export default function HomePage({ darkMode }) {
+export default function HomePage({ darkMode, isRevealed }) {
   const [selectedProject, setSelectedProject] = useState(null)
   const navigate = useNavigate()
   const borderClass = darkMode ? 'border-[#4A1515]' : 'border-[#8E9B87]'
@@ -14,6 +14,7 @@ export default function HomePage({ darkMode }) {
     <>
       <section
         id="home"
+        data-revealed={isRevealed}
         className="w-full scroll-mt-14 md:flex md:min-h-[calc(100svh-3.5rem)] md:flex-col"
       >
         <div
@@ -39,7 +40,7 @@ export default function HomePage({ darkMode }) {
             <img
               src="/images/heropic.jpg"
               alt="Portfolio hero image"
-              className="w-full h-full object-cover grayscale contrast-125 transition-transform duration-700 hover:scale-[1.03]"
+              className="hero-photo-secondary w-full h-full object-cover grayscale contrast-125 transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
         </div>
@@ -50,24 +51,33 @@ export default function HomePage({ darkMode }) {
           <div
             className={`md:col-span-6 px-6 py-10 md:py-12 flex flex-col justify-center border-b md:border-b-0 md:border-r ${borderClass}`}
           >
-            <span className="mb-4 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em]">
+            <span className="hero-enter-label mb-4 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em]">
               PORTFOLIO / 2026
             </span>
-            <h1 className="text-[clamp(4rem,11vw,9rem)] font-black tracking-[-0.09em] leading-[0.78] lowercase">
-              firanda.
+            <h1 className="hero-title-mask text-[clamp(4rem,11vw,9rem)] font-black tracking-[-0.09em] leading-[0.78] lowercase">
+              <span className="hero-title-text">firanda.</span>
             </h1>
           </div>
 
           <div
             className={`md:col-span-4 px-6 py-10 md:py-12 flex flex-col justify-center border-b md:border-b-0 md:border-r ${borderClass}`}
           >
-            <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] opacity-70">
+            <p
+              className="hero-stagger mb-5 font-mono text-[10px] uppercase tracking-[0.2em] opacity-70"
+              style={{ '--hero-delay': '300ms' }}
+            >
               Based in Java, Indonesia
             </p>
             <ul className="space-y-1 text-xl font-medium leading-snug sm:text-2xl">
-              <li>Web Developer</li>
-              <li>Thalibul Ilm</li>
-              <li>Content Creator</li>
+              <li className="hero-stagger" style={{ '--hero-delay': '380ms' }}>
+                Web Developer
+              </li>
+              <li className="hero-stagger" style={{ '--hero-delay': '460ms' }}>
+                Thalibul Ilm
+              </li>
+              <li className="hero-stagger" style={{ '--hero-delay': '540ms' }}>
+                Content Creator
+              </li>
             </ul>
           </div>
 
@@ -76,7 +86,7 @@ export default function HomePage({ darkMode }) {
               viewBox="0 0 100 120"
               role="img"
               aria-label="Firanda monogram"
-              className="h-20 w-16 stroke-current fill-none md:h-24 md:w-20"
+              className="hero-monogram h-20 w-16 stroke-current fill-none md:h-24 md:w-20"
               strokeWidth="2.5"
             >
               <path d="M30 95 C25 65, 30 30, 55 20 C75 12, 80 35, 60 45 C45 52, 35 55, 65 58 C80 60, 75 85, 50 92 C35 96, 20 85, 25 65" />

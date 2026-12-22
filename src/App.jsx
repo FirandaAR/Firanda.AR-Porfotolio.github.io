@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, Navigate, Route, Routes } from 'react-router-dom'
+import {
+  useLocation,
+  useNavigate,
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Contact from './components/Contact'
+import Preloader from './components/Preloader'
 import AboutPage from './pages/AboutPage'
 import AllProjectsPage from './pages/AllProjectsPage'
 import ContactPage from './pages/ContactPage'
@@ -10,23 +17,40 @@ import ProjectCollectionPage from './pages/ProjectCollectionPage'
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false)
+  const [preloaderVisible, setPreloaderVisible] = useState(true)
+  const [heroRevealed, setHeroRevealed] = useState(false)
   const [themeWipeTarget, setThemeWipeTarget] = useState(null)
+  const [themeWipeOrigin, setThemeWipeOrigin] = useState(null)
   const [themeSnap, setThemeSnap] = useState(false)
   const themeSnapTimeout = useRef(null)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const routePath = pathname.replace(/\/+$/, '') || '/'
 
   useEffect(() => {
     return () => window.clearTimeout(themeSnapTimeout.current)
   }, [])
 
-  const toggleTheme = () => {
+  const toggleTheme = (event) => {
     if (themeWipeTarget !== null) return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    setThemeWipeOrigin({
+      x: bounds.left + bounds.width / 2,
+      y: bounds.top + bounds.height / 2,
+      radius: Math.ceil(Math.hypot(window.innerWidth, window.innerHeight) + 16),
+    })
     setThemeWipeTarget(!darkMode)
   }
 
-  const finishThemeWipe = () => {
-    if (themeWipeTarget === null) return
+  const finishThemeWipe = (event) => {
+    if (
+      themeWipeTarget === null ||
+      event.target !== event.currentTarget ||
+      event.animationName !== 'theme-wipe-reveal'
+    ) {
+      return
+    }
 
     setThemeSnap(true)
     setDarkMode(themeWipeTarget)
@@ -35,8 +59,24 @@ export default function App() {
     themeSnapTimeout.current = window.setTimeout(() => setThemeSnap(false), 50)
   }
 
+  const replayPreloader = () => {
+    navigate('/')
+    setHeroRevealed(false)
+    setPreloaderVisible(true)
+  }
+
+  const finishPreloader = () => {
+    setPreloaderVisible(false)
+    setHeroRevealed(true)
+  }
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    })
   }, [routePath])
   const page =
     routePath === '/about'
@@ -56,11 +96,21 @@ export default function App() {
           : 'bg-[#B9C5B1] text-[#590D0D] selection:bg-[#590D0D] selection:text-[#B9C5B1]'
       }`}
     >
-      <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
+      <Navbar
+        darkMode={darkMode}
+        onToggleTheme={toggleTheme}
+        isRevealed={heroRevealed}
+        onLogoClick={replayPreloader}
+      />
 
       <main>
         <Routes>
-          <Route path="/" element={<HomePage darkMode={darkMode} />} />
+          <Route
+            path="/"
+            element={
+              <HomePage darkMode={darkMode} isRevealed={heroRevealed} />
+            }
+          />
           <Route path="/about" element={<AboutPage darkMode={darkMode} />} />
           <Route
             path="/projects"
@@ -96,9 +146,16 @@ export default function App() {
           className={`theme-wipe ${
             themeWipeTarget ? 'theme-wipe-dark' : 'theme-wipe-light'
           }`}
+          style={{
+            '--theme-origin-x': `${themeWipeOrigin.x}px`,
+            '--theme-origin-y': `${themeWipeOrigin.y}px`,
+            '--theme-wipe-radius': `${themeWipeOrigin.radius}px`,
+          }}
           onAnimationEnd={finishThemeWipe}
         />
       )}
+
+      {preloaderVisible && <Preloader onComplete={finishPreloader} />}
     </div>
   )
 }

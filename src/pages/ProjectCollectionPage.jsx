@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { projectsData } from '../data/projects'
+import ScrollReveal from '../components/ScrollReveal'
 
 export default function ProjectCollectionPage({ darkMode }) {
   const { projectId } = useParams()
@@ -74,9 +75,11 @@ export default function ProjectCollectionPage({ darkMode }) {
 
         <div className="grid grid-cols-1 border-l border-[var(--collection-line)] sm:grid-cols-2 lg:grid-cols-3">
           {project.videos.map((video, index) => (
-            <article
+            <ScrollReveal
+              as="article"
               key={video.href}
-              className="work-card-enter flex min-w-0 flex-col border-r border-b border-[var(--collection-line)]"
+              delay={(index % 3) * 80}
+              className="flex min-w-0 flex-col border-r border-b border-[var(--collection-line)]"
             >
               <a
                 href={video.href}
@@ -111,7 +114,7 @@ export default function ProjectCollectionPage({ darkMode }) {
                   </span>
                 </div>
               </a>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
 

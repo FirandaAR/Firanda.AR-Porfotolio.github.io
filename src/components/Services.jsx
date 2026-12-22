@@ -1,3 +1,5 @@
+import ScrollReveal from './ScrollReveal'
+
 const services = [
   {
     number: '01',
@@ -35,8 +37,10 @@ export default function Services({ darkMode }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3">
         {services.map((service, index) => (
-          <article
+          <ScrollReveal
+            as="article"
             key={service.number}
+            delay={index * 90}
             className={`group min-h-72 p-6 sm:p-8 flex flex-col justify-between border-b md:border-b-0 ${borderClass} ${
               index < services.length - 1 ? 'md:border-r' : ''
             } ${index === services.length - 1 ? 'border-b-0' : ''}`}
@@ -58,7 +62,7 @@ export default function Services({ darkMode }) {
                 {service.description}
               </p>
             </div>
-          </article>
+          </ScrollReveal>
         ))}
       </div>
     </section>
